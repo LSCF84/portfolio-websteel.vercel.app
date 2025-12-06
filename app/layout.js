@@ -2,7 +2,8 @@ import { Inter, Geist_Mono } from "next/font/google";
 import "./globals.css";
 // IMPORTAR EL COMPONENTE DEL BANNER
 // ¡Esta línea es crucial! Si la borras, el banner no existe en el DOM.
-import CookieConsentBanner from './components/core/CookieConsentBanner'; 
+import CookieConsentBanner from './components/core/CookieConsentBanner';
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const inter = Inter({
     subsets: ["latin"],
@@ -28,6 +29,7 @@ export default function RootLayout({ children }) {
                 className={`${inter.variable} ${geistMono.variable} antialiased bg-gradient-to-b from-[#fafafc] via-[#e2e2e2] to-[#cbd5e1]`}
             >
                 {children}
+                <SpeedInsights />
                 
                 {/* AÑADIR EL BANNER DE COOKIES AL FINAL DEL BODY */}
                 <CookieConsentBanner />
